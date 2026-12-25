@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <script src="../assets/js/color-modes.js"></script>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="An exploratory analysis of bikeshare rides in Chicago, New York City, and Washington, DC, examining the busiest days of the week and how trip length differs by rider type and gender." />
+    <meta name="author" content="Marcella Harris" />
+    <title>Marcella Harris · DataPortfolio</title>
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@docsearch/css@3" />
+    <link href="../assets/css/bootstrap.min.css" rel="stylesheet" />
+
+    <!-- Favicons -->
+    <link rel="apple-touch-icon" href="../assets/img/favicons/apple-touch-icon.png" sizes="180x180" />
+    <link rel="icon" href="../assets/img/favicons/favicon-32x32.png" sizes="32x32" type="image/png" />
+    <link rel="icon" href="../assets/img/favicons/favicon-16x16.png" sizes="16x16" type="image/png" />
+    <link rel="manifest" href="../assets/img/favicons/android-chrome-192x192.png" />
+    <link rel="mask-icon" href="../assets/img/favicons/safari-pinned-tab.svg" color="#712cf9" />
+    <link rel="icon" href="../assets/img/favicons/favicon.ico" />
+    <meta name="theme-color" content="#712cf9" />
+
+    <style>
+      .bd-placeholder-img {
+        font-size: 1.125rem;
+        text-anchor: middle;
+        -webkit-user-select: none;
+        -moz-user-select: none;
+        user-select: none;
+      }
+      @media (min-width: 768px) {
+        .bd-placeholder-img-lg { font-size: 3.5rem; }
+      }
+      .bi { vertical-align: -0.125em; fill: currentColor; }
+      .nav-scroller {
+        position: relative;
+        z-index: 2;
+        height: 2.75rem;
+        overflow-y: hidden;
+      }
+      .nav-scroller .nav {
+        display: flex;
+        flex-wrap: nowrap;
+        padding-bottom: 1rem;
+        margin-top: -1px;
+        overflow-x: auto;
+        text-align: center;
+        white-space: nowrap;
+        -webkit-overflow-scrolling: touch;
+      }
+      .btn-bd-primary {
+        --bd-violet-bg: #712cf9;
+        --bd-violet-rgb: 112.520718, 44.062154, 249.437846;
+        --bs-btn-font-weight: 600;
+        --bs-btn-color: var(--bs-white);
+        --bs-btn-bg: var(--bd-violet-bg);
+        --bs-btn-border-color: var(--bd-violet-bg);
+        --bs-btn-hover-color: var(--bs-white);
+        --bs-btn-hover-bg: #6528e0;
+        --bs-btn-hover-border-color: #6528e0;
+        --bs-btn-focus-shadow-rgb: var(--bd-violet-rgb);
+        --bs-btn-active-color: var(--bs-btn-hover-color);
+        --bs-btn-active-bg: #5a23c8;
+        --bs-btn-active-border-color: #5a23c8;
+      }
+      .bd-mode-toggle { z-index: 1500; }
+      .bd-mode-toggle .dropdown-menu .active .bi { display: block !important; }
+
+      /* Per-project heading/subtitle/accent colors, picked from this project's
+         images and contrast-checked per theme (see meta.yml's colors: block). */
+      [data-bs-theme="light"] {
+        --proj-heading-color: #1F28CF;
+        --proj-subtitle-color: #276B68;
+        --proj-accent-color: #E12B00;
+        --proj-small-color: #6E6E6E;
+      }
+      [data-bs-theme="dark"] {
+        --proj-heading-color: #7D83EC;
+        --proj-subtitle-color: #399C97;
+        --proj-accent-color: #FF4C22;
+        --proj-small-color: #E0E0E0;
+      }
+    </style>
+
+    <link href="https://fonts.googleapis.com/css?family=Playfair+Display:700,900&amp;display=swap" rel="stylesheet" />
+    <link href="../assets/css/blog.css" rel="stylesheet" />
+  </head>
+  <body>
+    <!--Bootstrap colormode and interactive settings begin-->
+    <svg xmlns="http://www.w3.org/2000/svg" class="d-none">
+      <symbol id="check2" viewBox="0 0 16 16">
+        <path d="M13.854 3.646a.5.5 0 0 1 0 .708l-7 7a.5.5 0 0 1-.708 0l-3.5-3.5a.5.5 0 1 1 .708-.708L6.5 10.293l6.646-6.647a.5.5 0 0 1 .708 0z"></path>
+      </symbol>
+      <symbol id="circle-half" viewBox="0 0 16 16">
+        <path d="M8 15A7 7 0 1 0 8 1v14zm0 1A8 8 0 1 1 8 0a8 8 0 0 1 0 16z"></path>
+      </symbol>
+      <symbol id="moon-stars-fill" viewBox="0 0 16 16">
+        <path d="M6 .278a.768.768 0 0 1 .08.858 7.208 7.208 0 0 0-.878 3.46c0 4.021 3.278 7.277 7.318 7.277.527 0 1.04-.055 1.533-.16a.787.787 0 0 1 .81.316.733.733 0 0 1-.031.893A8.349 8.349 0 0 1 8.344 16C3.734 16 0 12.286 0 7.71 0 4.266 2.114 1.312 5.124.06A.752.752 0 0 1 6 .278z"></path>
+        <path d="M10.794 3.148a.217.217 0 0 1 .412 0l.387 1.162c.173.518.579.924 1.097 1.097l1.162.387a.217.217 0 0 1 0 .412l-1.162.387a1.734 1.734 0 0 0-1.097 1.097l-.387 1.162a.217.217 0 0 1-.412 0l-.387-1.162A1.734 1.734 0 0 0 9.31 6.593l-1.162-.387a.217.217 0 0 1 0-.412l1.162-.387a1.734 1.734 0 0 0 1.097-1.097l.387-1.162zM13.863.099a.145.145 0 0 1 .274 0l.258.774c.115.346.386.617.732.732l.774.258a.145.145 0 0 1 0 .274l-.774.258a1.156 1.156 0 0 0-.732.732l-.258.774a.145.145 0 0 1-.274 0l-.258-.774a1.156 1.156 0 0 0-.732-.732l-.774-.258a.145.145 0 0 1 0-.274l.774-.258c.346-.115.617-.386.732-.732L13.863.1z"></path>
+      </symbol>
+      <symbol id="sun-fill" viewBox="0 0 16 16">
+        <path d="M8 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM8 0a.5.5 0 0 1 .5.5v2a.5.5 0 0 1-1 0v-2A.5.5 0 0 1 8 0zm0 13a.5.5 0 0 1 .5.5v2a.5.5 0 0 1-1 0v-2A.5.5 0 0 1 8 13zm8-5a.5.5 0 0 1-.5.5h-2a.5.5 0 0 1 0-1h2a.5.5 0 0 1 .5.5zM3 8a.5.5 0 0 1-.5.5h-2a.5.5 0 0 1 0-1h2A.5.5 0 0 1 3 8zm10.657-5.657a.5.5 0 0 1 0 .707l-1.414 1.415a.5.5 0 1 1-.707-.708l1.414-1.414a.5.5 0 0 1 .707 0zm-9.193 9.193a.5.5 0 0 1 0 .707L3.05 13.657a.5.5 0 0 1-.707-.707l1.414-1.414a.5.5 0 0 1 .707 0zm9.193 2.121a.5.5 0 0 1-.707 0l-1.414-1.414a.5.5 0 0 1 .707-.707l1.414 1.414a.5.5 0 0 1 0 .707zM4.464 4.465a.5.5 0 0 1-.707 0L2.343 3.05a.5.5 0 1 1 .707-.707l1.414 1.414a.5.5 0 0 1 0 .708z"></path>
+      </symbol>
+    </svg>
+    <div class="dropdown position-fixed bottom-0 end-0 mb-3 me-3 bd-mode-toggle">
+      <button class="btn btn-bd-primary py-2 dropdown-toggle d-flex align-items-center"
+        id="bd-theme" type="button" aria-expanded="false"
+        data-bs-toggle="dropdown" aria-label="Toggle theme (dark)">
+        <svg class="bi my-1 theme-icon-active" width="1em" height="1em">
+          <use href="#moon-stars-fill"></use>
+        </svg>
+        <span class="visually-hidden" id="bd-theme-text">Toggle theme</span>
+      </button>
+      <ul class="dropdown-menu dropdown-menu-end shadow" aria-labelledby="bd-theme-text">
+        <li>
+          <button type="button" class="dropdown-item d-flex align-items-center" data-bs-theme-value="light" aria-pressed="false">
+            <svg class="bi me-2 opacity-50 theme-icon" width="1em" height="1em"><use href="#sun-fill"></use></svg>
+            Light
+            <svg class="bi ms-auto d-none" width="1em" height="1em"><use href="#check2"></use></svg>
+          </button>
+        </li>
+        <li>
+          <button type="button" class="dropdown-item d-flex align-items-center active" data-bs-theme-value="dark" aria-pressed="true">
+            <svg class="bi me-2 opacity-50 theme-icon" width="1em" height="1em"><use href="#moon-stars-fill"></use></svg>
+            Dark
+            <svg class="bi ms-auto d-none" width="1em" height="1em"><use href="#check2"></use></svg>
+          </button>
+        </li>
+        <li>
+          <button type="button" class="dropdown-item d-flex align-items-center" data-bs-theme-value="auto" aria-pressed="false">
+            <svg class="bi me-2 opacity-50 theme-icon" width="1em" height="1em"><use href="#circle-half"></use></svg>
+            Auto
+            <svg class="bi ms-auto d-none" width="1em" height="1em"><use href="#check2"></use></svg>
+          </button>
+        </li>
+      </ul>
+    </div>
+    <!--Bootstrap colormode and interactive settings end-->
+
+    <div class="container">
+      <!--Header-->
+      <header class="border-bottom lh-1 py-3">
+        <div class="row flex-nowrap justify-content-center align-items-center">
+          <div class="col-4 text-center">
+            <a class="blog-header-logo text-body-emphasis text-decoration-none" href="https://marcellaharr.github.io">Marcella Harris</a>
+          </div>
+        </div>
+      </header>
+      <!--Nav-->
+      <div class="nav-scroller py-1 mb-3 border-bottom">
+        <nav class="nav nav-underline justify-content-between">
+          <a class="nav-item nav-link link-body-emphasis" href="https://marcellaharr.github.io">Home</a>
+          <a class="nav-item nav-link link-body-emphasis" href="https://github.com/MarcellaHarr" target="_blank">GitHub Profile</a>
+          <a class="nav-item nav-link link-body-emphasis" href="../r-studio.html">R-Studio repo</a>
+          <a class="nav-item nav-link link-body-emphasis" href="../excel.html">Excel repo</a>
+          <a class="nav-item nav-link link-body-emphasis" href="../web-dev.html">Web Dev repo</a>
+          <a class="nav-item nav-link link-body-emphasis" href="../sql-repo.html">SQL repo</a>
+          <a class="nav-item nav-link link-body-emphasis" href="../jupyter.html">Jupyter repo</a>
+          <a class="nav-item nav-link link-body-emphasis" href="../education.html">Education repo</a>
+          <a class="nav-item nav-link link-body-emphasis" href="../follow-along.html">Follow-Along repo</a>
+        </nav>
+      </div>
+    </div>
+
+    <main class="container">
+      <div class="row g-5">
+
+        <!--Left panel — article content-->
+        <div class="col-md-8">
+          <article class="blog-post">
+            <h2 class="display-5 link-body-emphasis mb-1">Data Analysis with R</h2>
+            <p class="blog-post-meta">
+              February 24, 2025 &nbsp;&middot;&nbsp; R · Data Analysis by <a href="#" style="color: var(--proj-small-color) !important;">Marcella</a>
+            </p>
+            
+            <h2>Overview</h2>
+<p>Data Analysis with R is the third course in my Udacity Nanodegree Program. I completed this project because it is a requirement for me to graduate. R was also my first programming language and I truly love it, so this was a requirement I was happy to meet.</p>
+<p>Udacity provided the data for this project. It contains information about bikeshare rides from Motivate, a company that runs bikeshare systems, and it covers Chicago, New York City, and Washington, DC during the first six months of 2017. Each city's file holds a sample of 300,000 rides, which gave me 900,000 rides to explore.</p>
+<p>I built the project around the three simplest questions I could think of.</p>
+<ol>
+<li>Which days of the week are the busiest for bike rentals in each city?</li>
+<li>How does trip length compare between the different types of riders?</li>
+<li>What is the gender breakdown of riders in Chicago and New York City, and does gender play a role in how long they ride?</li>
+</ol>
+<h2>Analysis</h2>
+<p>I worked in a Jupyter Notebook using R. The project rubric asked for functions and loops wherever they could cut down on repeated code, so I wrote a loop to load all three city files and small functions to label and rename their columns. I didn't normally work like that in the beginning, so this requirement pushed me toward a cleaner habit.</p>
+<p>The Washington file had no gender or birth year information. I added those columns and left them empty so that all three files would match, because guessing at the missing details could have skewed the results. I then combined everything into one dataset, calculated each rider's age, and pulled the day of the week from each start time.</p>
+<p>That last step came with a small surprise. I ran each cell as I went along, so I spotted right away that eight start times had failed to convert. The tricky part was remembering the method that finds the differences between two columns. A quick Google search led me to R's <code>setdiff</code> function, which saved me from making things harder by inventing my own calculation. It showed me the eight problem dates, and I adjusted the conversion step so they could be read correctly.</p>
+<p>Before answering my questions, I kept only the trips longer than 60 seconds and removed riders with a listed age of 100 or older. This took out just 187 rides and left me with 899,813.</p>
+<p>For the busiest days, I wanted a chart that showed movement from one day to the next without needing the actual dates and times of a time series plot. A ridgeline chart gave me that sense of change across the week. I used a bar chart to compare rider types, and a box plot with a sample of 1,000 rides to compare trip length by gender.</p>
+<h2>Results</h2>
+<h3>Busiest days of the week</h3>
+<p><img alt="Ridgeline chart of total rides by day of the week for Chicago, New York City, and Washington" src="../assets/img/analysis-with-r/average_ride_on_the_busiest_day.png" /></p>
+<p>Wednesday was the busiest day overall, which surprised me. It was the peak day for both New York City and Washington, while Chicago peaked on Tuesday. New York City stood out the most, with roughly 52,000 of its sampled rides falling on a Wednesday. Saturday and Sunday had the fewest rides overall. Since each city's file held the same number of rides, these results show how riding shifts through the week within each city and not which city is busiest.</p>
+<h3>Trip length by rider type</h3>
+<p><img alt="Bar chart of average trip duration for dependents, subscribers, and customers" src="../assets/img/analysis-with-r/customers_average_more_with_trip_durations.png" /></p>
+<p>Customers took much longer rides than subscribers. The typical customer ride lasted about 23 minutes, compared to about 9 minutes for subscribers. I used the median for these numbers because a few very long trips can pull the average up. The chart shows the averages, and customers come out ahead there too. The dependent bar represents only one ride, so it can't tell us anything about that group.</p>
+<p>I expected subscribers to ride more on weekdays and customers to take longer rides on weekends. The results support the idea that customers take longer rides, but I overlooked splitting the rider types by day, so the weekday and weekend part of my hypothesis is still untested.</p>
+<h3>Trip length by gender</h3>
+<p><img alt="Box plot of sampled trip duration by gender in Chicago and New York City" src="../assets/img/analysis-with-r/sampled_trip_duration_by_gender.png" /></p>
+<p>Men took about three times as many rides as women, with 385,065 rides compared to 124,523. Even so, women typically rode longer, at about 11 minutes compared to about 9 minutes for men. This was my other big surprise, because I didn't expect the group with fewer rides to have the longer ones. These numbers combine Chicago and New York City, since the Washington file had no gender information.</p>
+<h2>Conclusion</h2>
+<p>This project taught me two things I will carry forward. The first is how to write custom functions to handle calculations and steps that I would otherwise repeat. The second is how to use R code in a Jupyter Notebook.</p>
+<p>There are two things I would add if I continued this analysis. I would bring in weather data to see how rain and temperature affect the number of riders on a given day. I would also split the rider types by day, which would let me finish testing my hypothesis. To be honest, that second idea only came to me when I went back to review and reflect on my work after I had submitted the project.</p>
+          </article>
+        </div>
+
+        <!--Right panel — resources + elsewhere-->
+        <div class="col-md-4">
+          <div class="position-sticky" style="top: 2rem">
+            <div>
+              <h4 class="fst-italic">Resources used</h4>
+              <ul class="list-unstyled">
+                                <li>
+                  <div class="resource-row border-top">
+                    <div class="resource-name">
+                      <a href="https://www.udacity.com" target="_blank" class="link-body-emphasis text-decoration-none">Udacity</a>
+                    </div>
+                    <div class="resource-media">
+                      <span class="resource-image-card">
+                        <img src="../assets/img/analysis-with-r/udacity.png" alt="Udacity" />
+                      </span>
+                      <small class="resource-caption text-body-secondary">Course Platform: February 24, 2025 | Delivered the coursework and provided the bikeshare data.</small>
+                    </div>
+                  </div>
+                </li>
+                <li>
+                  <div class="resource-row border-top">
+                    <div class="resource-name">
+                      <a href="https://jupyter.org" target="_blank" class="link-body-emphasis text-decoration-none">Jupyter</a>
+                    </div>
+                    <div class="resource-media">
+                      <span class="resource-image-card">
+                        <img src="../assets/img/analysis-with-r/jupyterslimLogo.png" alt="Jupyter" />
+                      </span>
+                      <small class="resource-caption text-body-secondary">Notebook: February 24, 2025 | Used to write and run the R analysis.</small>
+                    </div>
+                  </div>
+                </li>
+                <li>
+                  <div class="resource-row border-top">
+                    <div class="resource-name">
+                      <a href="https://www.r-project.org" target="_blank" class="link-body-emphasis text-decoration-none">R</a>
+                    </div>
+                    <div class="resource-media">
+                      <span class="resource-image-card">
+                        <img src="../assets/img/analysis-with-r/rLogo.png" alt="R" />
+                      </span>
+                      <small class="resource-caption text-body-secondary">Language: February 24, 2025 | Used for data cleaning, analysis, and visualization.</small>
+                    </div>
+                  </div>
+                </li>
+                <li>
+                  <div class="resource-row border-top">
+                    <div class="resource-name">
+                      <a href="https://www.tidyverse.org" target="_blank" class="link-body-emphasis text-decoration-none">tidyverse</a>
+                    </div>
+                    <div class="resource-media">
+                      <span class="resource-image-card">
+                        <img src="../assets/img/analysis-with-r/tidyverseLogo.png" alt="tidyverse" />
+                      </span>
+                      <small class="resource-caption text-body-secondary">Library: February 24, 2025 | Used to load, clean, and summarize the ride data.</small>
+                    </div>
+                  </div>
+                </li>
+                <li>
+                  <div class="resource-row border-top">
+                    <div class="resource-name">
+                      <a href="https://lubridate.tidyverse.org" target="_blank" class="link-body-emphasis text-decoration-none">lubridate</a>
+                    </div>
+                    <div class="resource-media">
+                      <span class="resource-image-card">
+                        <img src="../assets/img/analysis-with-r/lubridateLogo.png" alt="lubridate" />
+                      </span>
+                      <small class="resource-caption text-body-secondary">Library: February 24, 2025 | Used to read the start times and find the day of the week.</small>
+                    </div>
+                  </div>
+                </li>
+                <li>
+                  <div class="resource-row border-top">
+                    <div class="resource-name">
+                      <a href="https://ggplot2.tidyverse.org" target="_blank" class="link-body-emphasis text-decoration-none">ggplot2</a>
+                    </div>
+                    <div class="resource-media">
+                      <span class="resource-image-card">
+                        <img src="../assets/img/analysis-with-r/ggplot2slimLogo.png" alt="ggplot2" />
+                      </span>
+                      <small class="resource-caption text-body-secondary">Library: February 24, 2025 | Used to build the charts.</small>
+                    </div>
+                  </div>
+                </li>
+                <li>
+                  <div class="resource-row border-top">
+                    <div class="resource-name">
+                      <a href="https://sjmgarnier.github.io/viridis/" target="_blank" class="link-body-emphasis text-decoration-none">viridis</a>
+                    </div>
+                    <div class="resource-media">
+                      <span class="resource-image-card">
+                        <img src="../assets/img/analysis-with-r/viridisLogo.png" alt="viridis" />
+                      </span>
+                      <small class="resource-caption text-body-secondary">Library: February 24, 2025 | Loaded for the project as a color palette option.</small>
+                    </div>
+                  </div>
+                </li>
+                <li>
+                  <div class="resource-row border-top">
+                    <div class="resource-name">
+                      <a href="https://eliocamp.github.io/ggnewscale/" target="_blank" class="link-body-emphasis text-decoration-none">ggnewscale</a>
+                    </div>
+                    <div class="resource-media">
+                      <span class="resource-image-card">
+                        <img src="../assets/img/analysis-with-r/ggnewscaleLogo.png" alt="ggnewscale" />
+                      </span>
+                      <small class="resource-caption text-body-secondary">Library: February 24, 2025 | Used to add a second color scale to the gender chart.</small>
+                    </div>
+                  </div>
+                </li>
+                <li>
+                  <div class="resource-row border-top">
+                    <div class="resource-name">
+                      <a href="https://wilkelab.org/ggridges/" target="_blank" class="link-body-emphasis text-decoration-none">ggridges</a>
+                    </div>
+                    <div class="resource-media">
+                      <span class="resource-image-card">
+                        <img src="../assets/img/analysis-with-r/ggplot2slimLogo.png" alt="ggridges" />
+                      </span>
+                      <small class="resource-caption text-body-secondary">Library: February 24, 2025 | Used to draw the ridgeline chart of the busiest days.</small>
+                    </div>
+                  </div>
+                </li>
+                <li>
+                  <div class="resource-row border-top">
+                    <div class="resource-name">
+                      <a href="https://purrr.tidyverse.org" target="_blank" class="link-body-emphasis text-decoration-none">purrr</a>
+                    </div>
+                    <div class="resource-media">
+                      <span class="resource-image-card">
+                        <img src="../assets/img/analysis-with-r/purrLogo.png" alt="purrr" />
+                      </span>
+                      <small class="resource-caption text-body-secondary">Library: February 24, 2025 | Used to apply the custom functions to all three city files.</small>
+                    </div>
+                  </div>
+                </li>
+                <li>
+                  <div class="resource-row border-top">
+                    <div class="resource-name">
+                      <a href="https://glue.tidyverse.org" target="_blank" class="link-body-emphasis text-decoration-none">glue</a>
+                    </div>
+                    <div class="resource-media">
+                      <span class="resource-image-card">
+                        <img src="../assets/img/analysis-with-r/glueLogo.png" alt="glue" />
+                      </span>
+                      <small class="resource-caption text-body-secondary">Library: February 24, 2025 | Loaded for the project as a text formatting option.</small>
+                    </div>
+                  </div>
+                </li>
+                <li>
+                  <div class="resource-row border-top">
+                    <div class="resource-name">
+                      <a href="https://sessioninfo.r-lib.org" target="_blank" class="link-body-emphasis text-decoration-none">sessioninfo</a>
+                    </div>
+                    <div class="resource-media">
+                      <span class="resource-image-card">
+                        <img src="../assets/img/analysis-with-r/sessioninfoiconLogo.jpg" alt="sessioninfo" />
+                      </span>
+                      <small class="resource-caption text-body-secondary">Library: February 24, 2025 | Used to record the R version and package details.</small>
+                    </div>
+                  </div>
+                </li>
+              </ul>
+            </div>
+            <div class="p-4">
+              <h4 class="fst-italic">Elsewhere</h4>
+              <ol class="list-unstyled">
+                <li><a href="https://www.linkedin.com/in/marcellalharris" style="color: var(--proj-small-color) !important;">LinkedIn</a></li>
+                <li><a href="https://github.com/MarcellaHarr" style="color: var(--proj-small-color) !important;">GitHub</a></li>
+                <li><a href="https://twitter.com/MarcellaDaANLST" style="color: var(--proj-small-color) !important;">Twitter</a></li>
+                <li><a href="mailto:marlorraineharr@gmail.com" style="color: var(--proj-small-color) !important;">Email</a></li>
+              </ol>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </main>
+
+    <footer class="py-5 text-center text-body-secondary bg-body-tertiary">
+      <p>Blog template forked from <a href="https://getbootstrap.com/">Bootstrap</a> by <a href="https://twitter.com/mdo">@mdo</a>.</p>
+      <p class="mb-0"><a href="#">Back to top</a></p>
+    </footer>
+
+    <script src="../assets/js/bootstrap.bundle.min.js"></script>
+  </body>
+</html>
