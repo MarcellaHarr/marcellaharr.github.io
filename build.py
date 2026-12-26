@@ -17,16 +17,16 @@ PROJECTS_DIR   = Path('_projects')
 OUTPUT_DIR     = Path('repos')
 ASSETS_IMG_DIR = Path('assets') / 'img'
 
-# Accent color per repo landing page (matches each page's existing card styling).
-REPO_PAGE_ACCENTS = {
-    'r-studio.html':     '#CD8827',
-    'excel.html':        '#CD8827',
-    'web-dev.html':      '#B6401E',
-    'sql-repo.html':     '#CD8827',
-    'jupyter.html':      '#CD8827',
-    'education.html':    '#CD8827',
-    'follow-along.html': '#CD8827',
-}
+# Repo landing pages that can receive a project card.
+REPO_PAGES = [
+    'r-studio.html',
+    'excel.html',
+    'web-dev.html',
+    'sql-repo.html',
+    'jupyter.html',
+    'education.html',
+    'follow-along.html',
+]
 
 CARD_INSERT_MARKER = '<!--BUILD:INSERT-->'
 
@@ -156,30 +156,21 @@ def copy_images(project_dir, project_name):
 
 # --- Landing page card builder ---
 
-def build_card_html(project_name, title, description, thumbnail_src, accent_color):
+def build_card_html(project_name, title, card_title, description, thumbnail_src):
+    # stretched-link on the title makes the whole card clickable, so don't remove it
     marker = f'<!--BUILD:CARD:{project_name}-->'
     return (
         f'      {marker}\n'
         f'      <div class="col-md-6">\n'
         f'        <div class="row g-0 card border-light rounded overflow-hidden flex-md-row mb-4 shadow-sm h-md-250 position-relative">\n'
         f'          <div class="col p-4 d-flex flex-column position-static">\n'
-        f'            <h3 class="mb-0">{title}</h3>\n'
+        f'            <h3 class="mb-0"><a href="./repos/{project_name}.html" class="stretched-link text-reset text-decoration-none">{card_title}</a></h3>\n'
         f'            <div class="mb-1 text-body-secondary">\n'
         f'              <hr />\n'
         f'            </div>\n'
         f'            <p class="card-text mb-auto">\n'
         f'              {description}\n'
         f'            </p>\n'
-        f'            <a\n'
-        f'              href="./repos/{project_name}.html"\n'
-        f'              class="icon-link gap-1 icon-link-hover stretched-link"\n'
-        f'              style="color: {accent_color} !important; text-decoration:underline !important;"\n'
-        f'            >\n'
-        f'              Continue reading\n'
-        f'              <svg class="bi">\n'
-        f'                <use xlink:href="#chevron-right"></use>\n'
-        f'              </svg>\n'
-        f'            </a>\n'
         f'          </div>\n'
         f'          <div class="col-auto d-none d-lg-block">\n'
         f'            <div class="col-auto d-none d-lg-block">\n'
@@ -207,9 +198,9 @@ def update_landing_page(project_name, meta, copied_images):
         return
 
     repo_page_path = Path(repo_page)
-    if repo_page not in REPO_PAGE_ACCENTS:
+    if repo_page not in REPO_PAGES:
         print(f"  Warning: '{repo_page}' isn't a recognized/ready repo landing page. "
-              f"Skipping card insert. Known pages: {', '.join(REPO_PAGE_ACCENTS)}")
+              f"Skipping card insert. Known pages: {', '.join(REPO_PAGES)}")
         return
     if not repo_page_path.exists():
         print(f"  Warning: '{repo_page}' not found. Skipping card insert.")
@@ -223,12 +214,13 @@ def update_landing_page(project_name, meta, copied_images):
             print(f"  Warning: thumbnail '{thumbnail}' not found among copied images. Using placeholder.")
         thumbnail_src = 'https://placehold.co/200x250'
 
+    title = meta.get('title', 'Untitled Project')
     card_html = build_card_html(
         project_name,
-        meta.get('title', 'Untitled Project'),
+        title,
+        meta.get('card_title') or title,  # optional shorter title, for the card only
         meta.get('description', ''),
         thumbnail_src,
-        REPO_PAGE_ACCENTS[repo_page],
     )
 
     page_html = repo_page_path.read_text(encoding='utf-8')

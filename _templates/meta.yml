@@ -2,6 +2,10 @@
 # Copy this file into your _projects/<project-name>/ folder
 
 title: Your Project Title
+# Optional: a shorter title for the landing-page card only. Use it when the full
+# title wraps to two lines and crowds the description. The project page always
+# uses title. Remove the # below to turn it on.
+# card_title: Shorter Title
 date: January 1, 2024
 category: Python · Data Analysis
 description: One sentence describing what this project is about.
