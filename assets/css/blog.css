@@ -30,6 +30,14 @@
     margin: 1rem 0;
   }
 
+  /* Dark theme only: flip transparent charts so their black labels turn light. Transparent
+     pixels stay transparent, and hue-rotate brings colors back near their original hue.
+     build.py adds these classes. logo-invert is opt-in through dark_logo in meta.yml. */
+  [data-bs-theme="dark"] .blog-post img.chart-transparent,
+  [data-bs-theme="dark"] .resource-image-card.logo-invert img {
+    filter: invert(0.88) hue-rotate(180deg);
+  }
+
   /* Per-project heading/subtitle/accent colors — set as CSS vars per theme in page.html.
      The article title (h2.display-5) is the "heading" role; every other heading in the
      body, regardless of level, is the "subtitle" role; bold text is the "accent" role. */
@@ -65,14 +73,18 @@
     text-align: center;
   }
 
-  /* Light neutral card behind every resource image so transparent PNG logos
-     (light or dark) stay legible regardless of the active site theme */
+  /* Light neutral card behind resource images with a solid background.
+     Transparent logos drop the card (see .logo-transparent below). */
   .resource-image-card {
     display: inline-block;
     max-width: 100%;
     background-color: #f8f9fa;
     border-radius: 0.5rem;
     padding: 0.5rem 0.75rem;
+  }
+
+  .resource-image-card.logo-transparent {
+    background-color: transparent;
   }
 
   .resource-image-card img {

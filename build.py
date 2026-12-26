@@ -10,6 +10,7 @@ import re
 
 import yaml
 import markdown as md_lib
+from PIL import Image
 
 TEMPLATES_DIR  = Path('_templates')
 PROJECTS_DIR   = Path('_projects')
@@ -28,6 +29,37 @@ REPO_PAGE_ACCENTS = {
 }
 
 CARD_INSERT_MARKER = '<!--BUILD:INSERT-->'
+
+# An image counts as transparent when more than this share of its pixels is see-through.
+# (Many PNGs carry an alpha channel but are fully solid, so the file type alone isn't enough.)
+TRANSPARENT_SHARE = 0.05
+
+
+# --- Transparency check ---
+# Python decides WHICH images need theme help; blog.css decides HOW they look.
+
+def is_transparent(image_path):
+    try:
+        with Image.open(image_path) as img:
+            alpha = img.convert('RGBA').getchannel('A')
+    except OSError:  # missing file, or a format Pillow can't read (e.g. SVG)
+        return False
+    see_through = sum(alpha.histogram()[:128])
+    return see_through / (alpha.width * alpha.height) > TRANSPARENT_SHARE
+
+
+def tag_transparent_charts(content_html, project_name, copied_images):
+    # Adds class="chart-transparent" to this project's transparent write-up images
+    prefix = f'../assets/img/{project_name}/'
+
+    def add_class(match):
+        name = match.group(1)
+        if name in copied_images and is_transparent(ASSETS_IMG_DIR / project_name / name):
+            print(f'  Transparent chart, flips in dark theme: {name}')
+            return match.group(0).replace('<img ', '<img class="chart-transparent" ', 1)
+        return match.group(0)
+
+    return re.sub(rf'<img [^>]*src="{re.escape(prefix)}([^"]+)"[^>]*>', add_class, content_html)
 
 
 # --- Content parser ---
@@ -70,9 +102,17 @@ def build_resources_html(resources, project_name, copied_images):
         title = r.get('title', 'Resource')
         url   = r.get('url', '#')
         image = r.get('image')
+        card_class = 'resource-image-card'
 
         if image and image in copied_images:
             image_src = f'../assets/img/{project_name}/{image}'
+            wants_flip = r.get('dark_logo') == 'invert'
+            if is_transparent(ASSETS_IMG_DIR / project_name / image):
+                card_class += ' logo-transparent'
+                if wants_flip:
+                    card_class += ' logo-invert'
+            elif wants_flip:
+                print(f"  Warning: '{image}' has a solid background, so dark_logo: invert was ignored.")
         else:
             if image:
                 print(f"  Warning: resource image '{image}' not found among copied images. Using placeholder.")
@@ -87,7 +127,7 @@ def build_resources_html(resources, project_name, copied_images):
             f'                      <a href="{url}" target="_blank" class="link-body-emphasis text-decoration-none">{title}</a>\n'
             f'                    </div>\n'
             f'                    <div class="resource-media">\n'
-            f'                      <span class="resource-image-card">\n'
+            f'                      <span class="{card_class}">\n'
             f'                        <img src="{image_src}" alt="{title}" />\n'
             f'                      </span>\n'
             f'                      <small class="resource-caption text-body-secondary">{caption_line}</small>\n'
@@ -249,6 +289,7 @@ def main():
 
     # Build each HTML piece
     content_html   = parse_content(content_md)
+    content_html   = tag_transparent_charts(content_html, project_name, copied_images)
     resources_html = build_resources_html(meta.get('resources', []), project_name, copied_images)
 
     title       = meta.get('title', 'Untitled Project')

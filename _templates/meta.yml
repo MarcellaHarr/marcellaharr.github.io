@@ -34,6 +34,11 @@ colors:
 # as a two-column row: name (linked to url) on the left, image + caption on
 # the right. caption line renders as "role: date | caption".
 # Add or remove entries as needed.
+#
+# Optional per entry:
+#   dark_logo: invert  -> flips a transparent logo's dark parts to light in dark
+#                         theme. Use it only when the logo is hard to read on
+#                         dark, since it also shifts bright colors like yellow.
 resources:
   - title: Resource or dataset name
     role: Short descriptor, e.g. IDE or CFO
