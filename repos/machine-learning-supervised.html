@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <script src="../assets/js/color-modes.js"></script>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="A supervised learning project that compares three models to predict whether someone earns more than $50,000, helping a fictional charity find its most likely donors." />
+    <meta name="author" content="Marcella Harris" />
+    <title>Marcella Harris · DataPortfolio</title>
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@docsearch/css@3" />
+    <link href="../assets/css/bootstrap.min.css" rel="stylesheet" />
+
+    <!-- Favicons -->
+    <link rel="apple-touch-icon" href="../assets/img/favicons/apple-touch-icon.png" sizes="180x180" />
+    <link rel="icon" href="../assets/img/favicons/favicon-32x32.png" sizes="32x32" type="image/png" />
+    <link rel="icon" href="../assets/img/favicons/favicon-16x16.png" sizes="16x16" type="image/png" />
+    <link rel="manifest" href="../assets/img/favicons/android-chrome-192x192.png" />
+    <link rel="mask-icon" href="../assets/img/favicons/safari-pinned-tab.svg" color="#712cf9" />
+    <link rel="icon" href="../assets/img/favicons/favicon.ico" />
+    <meta name="theme-color" content="#712cf9" />
+
+    <style>
+      .bd-placeholder-img {
+        font-size: 1.125rem;
+        text-anchor: middle;
+        -webkit-user-select: none;
+        -moz-user-select: none;
+        user-select: none;
+      }
+      @media (min-width: 768px) {
+        .bd-placeholder-img-lg { font-size: 3.5rem; }
+      }
+      .bi { vertical-align: -0.125em; fill: currentColor; }
+      .nav-scroller {
+        position: relative;
+        z-index: 2;
+        height: 2.75rem;
+        overflow-y: hidden;
+      }
+      .nav-scroller .nav {
+        display: flex;
+        flex-wrap: nowrap;
+        padding-bottom: 1rem;
+        margin-top: -1px;
+        overflow-x: auto;
+        text-align: center;
+        white-space: nowrap;
+        -webkit-overflow-scrolling: touch;
+      }
+      .btn-bd-primary {
+        --bd-violet-bg: #712cf9;
+        --bd-violet-rgb: 112.520718, 44.062154, 249.437846;
+        --bs-btn-font-weight: 600;
+        --bs-btn-color: var(--bs-white);
+        --bs-btn-bg: var(--bd-violet-bg);
+        --bs-btn-border-color: var(--bd-violet-bg);
+        --bs-btn-hover-color: var(--bs-white);
+        --bs-btn-hover-bg: #6528e0;
+        --bs-btn-hover-border-color: #6528e0;
+        --bs-btn-focus-shadow-rgb: var(--bd-violet-rgb);
+        --bs-btn-active-color: var(--bs-btn-hover-color);
+        --bs-btn-active-bg: #5a23c8;
+        --bs-btn-active-border-color: #5a23c8;
+      }
+      .bd-mode-toggle { z-index: 1500; }
+      .bd-mode-toggle .dropdown-menu .active .bi { display: block !important; }
+
+      /* Per-project heading/subtitle/accent colors, picked from this project's
+         images and contrast-checked per theme (see meta.yml's colors: block). */
+      [data-bs-theme="light"] {
+        --proj-heading-color: #008181;
+        --proj-subtitle-color: #1C7BB5;
+        --proj-accent-color: #A00000;
+        --proj-small-color: #6E6E6E;
+      }
+      [data-bs-theme="dark"] {
+        --proj-heading-color: #00A0A0;
+        --proj-subtitle-color: #4EABE4;
+        --proj-accent-color: #FF4949;
+        --proj-small-color: #E0E0E0;
+      }
+    </style>
+
+    <link href="https://fonts.googleapis.com/css?family=Playfair+Display:700,900&amp;display=swap" rel="stylesheet" />
+    <link href="../assets/css/blog.css" rel="stylesheet" />
+  </head>
+  <body>
+    <!--Bootstrap colormode and interactive settings begin-->
+    <svg xmlns="http://www.w3.org/2000/svg" class="d-none">
+      <symbol id="check2" viewBox="0 0 16 16">
+        <path d="M13.854 3.646a.5.5 0 0 1 0 .708l-7 7a.5.5 0 0 1-.708 0l-3.5-3.5a.5.5 0 1 1 .708-.708L6.5 10.293l6.646-6.647a.5.5 0 0 1 .708 0z"></path>
+      </symbol>
+      <symbol id="circle-half" viewBox="0 0 16 16">
+        <path d="M8 15A7 7 0 1 0 8 1v14zm0 1A8 8 0 1 1 8 0a8 8 0 0 1 0 16z"></path>
+      </symbol>
+      <symbol id="moon-stars-fill" viewBox="0 0 16 16">
+        <path d="M6 .278a.768.768 0 0 1 .08.858 7.208 7.208 0 0 0-.878 3.46c0 4.021 3.278 7.277 7.318 7.277.527 0 1.04-.055 1.533-.16a.787.787 0 0 1 .81.316.733.733 0 0 1-.031.893A8.349 8.349 0 0 1 8.344 16C3.734 16 0 12.286 0 7.71 0 4.266 2.114 1.312 5.124.06A.752.752 0 0 1 6 .278z"></path>
+        <path d="M10.794 3.148a.217.217 0 0 1 .412 0l.387 1.162c.173.518.579.924 1.097 1.097l1.162.387a.217.217 0 0 1 0 .412l-1.162.387a1.734 1.734 0 0 0-1.097 1.097l-.387 1.162a.217.217 0 0 1-.412 0l-.387-1.162A1.734 1.734 0 0 0 9.31 6.593l-1.162-.387a.217.217 0 0 1 0-.412l1.162-.387a1.734 1.734 0 0 0 1.097-1.097l.387-1.162zM13.863.099a.145.145 0 0 1 .274 0l.258.774c.115.346.386.617.732.732l.774.258a.145.145 0 0 1 0 .274l-.774.258a1.156 1.156 0 0 0-.732.732l-.258.774a.145.145 0 0 1-.274 0l-.258-.774a1.156 1.156 0 0 0-.732-.732l-.774-.258a.145.145 0 0 1 0-.274l.774-.258c.346-.115.617-.386.732-.732L13.863.1z"></path>
+      </symbol>
+      <symbol id="sun-fill" viewBox="0 0 16 16">
+        <path d="M8 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM8 0a.5.5 0 0 1 .5.5v2a.5.5 0 0 1-1 0v-2A.5.5 0 0 1 8 0zm0 13a.5.5 0 0 1 .5.5v2a.5.5 0 0 1-1 0v-2A.5.5 0 0 1 8 13zm8-5a.5.5 0 0 1-.5.5h-2a.5.5 0 0 1 0-1h2a.5.5 0 0 1 .5.5zM3 8a.5.5 0 0 1-.5.5h-2a.5.5 0 0 1 0-1h2A.5.5 0 0 1 3 8zm10.657-5.657a.5.5 0 0 1 0 .707l-1.414 1.415a.5.5 0 1 1-.707-.708l1.414-1.414a.5.5 0 0 1 .707 0zm-9.193 9.193a.5.5 0 0 1 0 .707L3.05 13.657a.5.5 0 0 1-.707-.707l1.414-1.414a.5.5 0 0 1 .707 0zm9.193 2.121a.5.5 0 0 1-.707 0l-1.414-1.414a.5.5 0 0 1 .707-.707l1.414 1.414a.5.5 0 0 1 0 .707zM4.464 4.465a.5.5 0 0 1-.707 0L2.343 3.05a.5.5 0 1 1 .707-.707l1.414 1.414a.5.5 0 0 1 0 .708z"></path>
+      </symbol>
+    </svg>
+    <div class="dropdown position-fixed bottom-0 end-0 mb-3 me-3 bd-mode-toggle">
+      <button class="btn btn-bd-primary py-2 dropdown-toggle d-flex align-items-center"
+        id="bd-theme" type="button" aria-expanded="false"
+        data-bs-toggle="dropdown" aria-label="Toggle theme (dark)">
+        <svg class="bi my-1 theme-icon-active" width="1em" height="1em">
+          <use href="#moon-stars-fill"></use>
+        </svg>
+        <span class="visually-hidden" id="bd-theme-text">Toggle theme</span>
+      </button>
+      <ul class="dropdown-menu dropdown-menu-end shadow" aria-labelledby="bd-theme-text">
+        <li>
+          <button type="button" class="dropdown-item d-flex align-items-center" data-bs-theme-value="light" aria-pressed="false">
+            <svg class="bi me-2 opacity-50 theme-icon" width="1em" height="1em"><use href="#sun-fill"></use></svg>
+            Light
+            <svg class="bi ms-auto d-none" width="1em" height="1em"><use href="#check2"></use></svg>
+          </button>
+        </li>
+        <li>
+          <button type="button" class="dropdown-item d-flex align-items-center active" data-bs-theme-value="dark" aria-pressed="true">
+            <svg class="bi me-2 opacity-50 theme-icon" width="1em" height="1em"><use href="#moon-stars-fill"></use></svg>
+            Dark
+            <svg class="bi ms-auto d-none" width="1em" height="1em"><use href="#check2"></use></svg>
+          </button>
+        </li>
+        <li>
+          <button type="button" class="dropdown-item d-flex align-items-center" data-bs-theme-value="auto" aria-pressed="false">
+            <svg class="bi me-2 opacity-50 theme-icon" width="1em" height="1em"><use href="#circle-half"></use></svg>
+            Auto
+            <svg class="bi ms-auto d-none" width="1em" height="1em"><use href="#check2"></use></svg>
+          </button>
+        </li>
+      </ul>
+    </div>
+    <!--Bootstrap colormode and interactive settings end-->
+
+    <div class="container">
+      <!--Header-->
+      <header class="border-bottom lh-1 py-3">
+        <div class="row flex-nowrap justify-content-center align-items-center">
+          <div class="col-4 text-center">
+            <a class="blog-header-logo text-body-emphasis text-decoration-none" href="https://marcellaharr.github.io">Marcella Harris</a>
+          </div>
+        </div>
+      </header>
+      <!--Nav-->
+      <div class="nav-scroller py-1 mb-3 border-bottom">
+        <nav class="nav nav-underline justify-content-between">
+          <a class="nav-item nav-link link-body-emphasis" href="https://marcellaharr.github.io">Home</a>
+          <a class="nav-item nav-link link-body-emphasis" href="https://github.com/MarcellaHarr" target="_blank">GitHub Profile</a>
+          <a class="nav-item nav-link link-body-emphasis" href="../r-studio.html">R-Studio repo</a>
+          <a class="nav-item nav-link link-body-emphasis" href="../excel.html">Excel repo</a>
+          <a class="nav-item nav-link link-body-emphasis" href="../web-dev.html">Web Dev repo</a>
+          <a class="nav-item nav-link link-body-emphasis" href="../sql-repo.html">SQL repo</a>
+          <a class="nav-item nav-link link-body-emphasis" href="../jupyter.html">Jupyter repo</a>
+          <a class="nav-item nav-link link-body-emphasis" href="../education.html">Education repo</a>
+          <a class="nav-item nav-link link-body-emphasis" href="../follow-along.html">Follow-Along repo</a>
+        </nav>
+      </div>
+    </div>
+
+    <main class="container">
+      <div class="row g-5">
+
+        <!--Left panel — article content-->
+        <div class="col-md-8">
+          <article class="blog-post">
+            <h2 class="display-5 link-body-emphasis mb-1">Machine Learning - Supervised</h2>
+            <p class="blog-post-meta">
+              April 24, 2026 &nbsp;&middot;&nbsp; Python · Machine Learning by <a href="#" style="color: var(--proj-small-color) !important;">Marcella</a>
+            </p>
+            
+            <h2>Overview</h2>
+<p>“Machine Learning - Supervised” is the first half of a two-part course on supervised and unsupervised learning. It is also the fourth course in my Udacity Nanodegree Program. I completed this project because it was required for graduation. Since it was my first machine learning project, I was nervous going in. I wasn't sure how difficult it would be.</p>
+<p>To explain supervised learning to a friend, I’d compare it to teaching with an answer key. First, I prepare the data so the model has clean information to learn from. Then, the model studies a training set that includes the correct answers. Finally, I give it a testing set it has never seen before to see how well it can predict the answers on its own.</p>
+<p>The assigned scenario involved a fictional charity called CharityML. The charity had found that people who earn more than $50,000 are the most likely to donate. My task was to build a model that could predict who belongs to that group.</p>
+<p>Udacity provided the data, starter code, and code for generating the charts. The dataset includes information from the 1994 U.S. Census: 45,222 records, with 13 details about each person, including age, education, occupation, and hours worked per week.</p>
+<h2>Analysis</h2>
+<p>I worked in both Kaggle and Udacity's workspace, using Python in a Jupyter Notebook. The hardest part of preparing the data was working with capital gains and losses. Most people had a value of zero, while a few had extremely large amounts.</p>
+<p><img class="chart-transparent" alt="Histograms of capital gain and capital loss before the transformation" src="../assets/img/machine-learning-supervised/supervised-skewed_distributions_of_continuous_census_data_features.png" /></p>
+<p>I used a logarithmic transformation, which shrinks very large numbers so they don't overpower everything else.</p>
+<p><img class="chart-transparent" alt="Histograms of capital gain and capital loss after the transformation" src="../assets/img/machine-learning-supervised/supervised-log-transformed_distributions_of_continuous_census_data_features.png" /></p>
+<p>The idea made sense to me, but the plots did not. I couldn't look at them and instinctively know what to do next, so I trusted that the output would make sense in a later step. Looking back, the tall bar at zero was supposed to stay, and the real change was that the extreme values moved much closer to the rest.</p>
+<p>Next, I put all the number columns on the same scale from 0 to 1 and turned categories, such as occupation, into columns of 0s and 1s. This took the data from 13 features to 103. I then used 80% of the records for training and saved 20% for testing.</p>
+<p>Before building a real model, I needed a score to beat. The Naive Predictor simply guesses that everyone earns more than $50,000, and it had an accuracy of 0.2478 and an F-score of 0.2917. An F-score ranges from 0 to 1, and a higher score is better. These low numbers confused me at first because I thought they meant something was wrong with my test set. They were really just the starting line.</p>
+<p>The course asked me to choose three models and research the strengths and weaknesses of each one. I enjoyed this part because I had to explain why each model was a good candidate based on what I already knew about the data.</p>
+<ol>
+<li><strong>Gaussian Naive Bayes</strong> trains very quickly and handles many features well, but it assumes the features are unrelated to each other.</li>
+<li><strong>K-Nearest Neighbors</strong> compares each person to the most similar people in the data, but it is slow when making predictions.</li>
+<li><strong>Logistic Regression</strong> is fast and easy to interpret, but it can struggle with more complicated patterns.</li>
+</ol>
+<h2>Results</h2>
+<h3>Choosing the best model</h3>
+<p><img class="chart-transparent" alt="Bar charts comparing the training time, prediction time, accuracy, and F-score of the three models" src="../assets/img/machine-learning-supervised/supervised-performance_metrics_for_three_supervised_learning_models.png" /></p>
+<p><strong>Logistic Regression was the best model for this project.</strong> It had the highest accuracy and F-score on the testing set, and it trained on all 36,177 training records in under half a second. K-Nearest Neighbors came close on accuracy, but it took almost 30 seconds to make its predictions. Gaussian Naive Bayes was fast, but it had the lowest scores of the three.</p>
+<p>This result matched my research, which had pointed to Logistic Regression because it works well with many input features after preprocessing and one-hot encoding. It can also estimate how likely each person is to earn more than $50,000, which would help a charity decide who to contact first.</p>
+<h3>Tuning the model</h3>
+<p>I then tested four settings to see if I could improve the model.</p>
+<table>
+<thead>
+<tr>
+<th>Model</th>
+<th>Accuracy</th>
+<th>F-score</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Naive Predictor</td>
+<td>0.2478</td>
+<td>0.2917</td>
+</tr>
+<tr>
+<td>Logistic Regression before tuning</td>
+<td>0.8419</td>
+<td>0.6832</td>
+</tr>
+<tr>
+<td>Logistic Regression after tuning</td>
+<td>0.8420</td>
+<td>0.6842</td>
+</tr>
+</tbody>
+</table>
+<p>Tuning barely changed the scores, which tells me the model was already close to its best with the settings I tried. The final model still did far better than the Naive Predictor.</p>
+<h3>Finding the most important features</h3>
+<p><img class="chart-transparent" alt="Bar chart of the five most predictive features, which are age, hours per week, capital gain, being a husband, and being married" src="../assets/img/machine-learning-supervised/supervised-normalized_weights_for_first_five_most_predictive_features.png" /></p>
+<p>Before checking, I predicted that education, occupation, age, hours per week, and capital gain would matter the most. I used a separate model called a Random Forest to rank the features, and <strong>three of my five predictions were correct</strong>. Age ranked first, followed by hours per week and capital gain.</p>
+<p>I was surprised that being a husband and being married ranked above education and occupation. At the time, I didn't know that married men tended to earn more than their unmarried peers. Occupation was also split into many separate columns, which may have spread out its importance. These rankings only show what helped the model make predictions and not what causes someone to earn more.</p>
+<h3>Using fewer features</h3>
+<p>Finally, I trained the model again with only the top five features. The accuracy fell from 0.8420 to 0.7825, and the F-score fell from 0.6842 to 0.4991. I expected a drop because the model had less to work with, and the five features didn't provide enough information on their own. <strong>Using all of the features was the better choice.</strong></p>
+<h2>Conclusion</h2>
+<p>When I finished the notebook, I was surprised by how straightforward the steps were and how smoothly each one led to the next. The calculations were not the hard part for me. The hard part was understanding what the outputs meant and why each step was being done. Following the workflow to the end helped me trust the process of machine learning a bit more.</p>
+<p>If you are nervous about your first machine learning project, I know this is easier said than done, but tell yourself that this is your opportunity to gain familiarity with the concepts and not to master them. Expecting to master everything right away only raises your anxiety and makes it harder to learn.</p>
+<p>Since submitting this project, I have kept studying with outside resources like DataCamp. I have also been practicing how to read plots so I can look at an output and know what it is telling me.</p>
+          </article>
+        </div>
+
+        <!--Right panel — resources + elsewhere-->
+        <div class="col-md-4">
+          <div class="position-sticky" style="top: 2rem">
+            <div>
+              <h4 class="fst-italic">Resources used</h4>
+              <ul class="list-unstyled">
+                                <li>
+                  <div class="resource-row border-top">
+                    <div class="resource-name">
+                      <a href="https://www.udacity.com" target="_blank" class="link-body-emphasis text-decoration-none">Udacity</a>
+                    </div>
+                    <div class="resource-media">
+                      <span class="resource-image-card logo-transparent">
+                        <img src="../assets/img/machine-learning-supervised/udacity.png" alt="Udacity" />
+                      </span>
+                      <small class="resource-caption text-body-secondary">Course Platform: April 24, 2026 | Delivered the coursework and provided the census data and starter code.</small>
+                    </div>
+                  </div>
+                </li>
+                <li>
+                  <div class="resource-row border-top">
+                    <div class="resource-name">
+                      <a href="https://www.kaggle.com" target="_blank" class="link-body-emphasis text-decoration-none">Kaggle</a>
+                    </div>
+                    <div class="resource-media">
+                      <span class="resource-image-card logo-transparent">
+                        <img src="../assets/img/machine-learning-supervised/kaggleLogo.png" alt="Kaggle" />
+                      </span>
+                      <small class="resource-caption text-body-secondary">Workspace: April 24, 2026 | Used along with Udacity's workspace to run the notebook.</small>
+                    </div>
+                  </div>
+                </li>
+                <li>
+                  <div class="resource-row border-top">
+                    <div class="resource-name">
+                      <a href="https://jupyter.org" target="_blank" class="link-body-emphasis text-decoration-none">Jupyter</a>
+                    </div>
+                    <div class="resource-media">
+                      <span class="resource-image-card logo-transparent logo-invert">
+                        <img src="../assets/img/machine-learning-supervised/jupyterslimLogo.png" alt="Jupyter" />
+                      </span>
+                      <small class="resource-caption text-body-secondary">Notebook: April 24, 2026 | Used to write and run the analysis.</small>
+                    </div>
+                  </div>
+                </li>
+                <li>
+                  <div class="resource-row border-top">
+                    <div class="resource-name">
+                      <a href="https://www.python.org" target="_blank" class="link-body-emphasis text-decoration-none">Python</a>
+                    </div>
+                    <div class="resource-media">
+                      <span class="resource-image-card logo-transparent">
+                        <img src="../assets/img/machine-learning-supervised/python.png" alt="Python" />
+                      </span>
+                      <small class="resource-caption text-body-secondary">Language: April 24, 2026 | Used for data preparation, modeling, and evaluation.</small>
+                    </div>
+                  </div>
+                </li>
+                <li>
+                  <div class="resource-row border-top">
+                    <div class="resource-name">
+                      <a href="https://numpy.org" target="_blank" class="link-body-emphasis text-decoration-none">NumPy</a>
+                    </div>
+                    <div class="resource-media">
+                      <span class="resource-image-card logo-transparent">
+                        <img src="../assets/img/machine-learning-supervised/numpyLogo.png" alt="NumPy" />
+                      </span>
+                      <small class="resource-caption text-body-secondary">Library: April 24, 2026 | Used for the logarithmic transformation and score calculations.</small>
+                    </div>
+                  </div>
+                </li>
+                <li>
+                  <div class="resource-row border-top">
+                    <div class="resource-name">
+                      <a href="https://pandas.pydata.org" target="_blank" class="link-body-emphasis text-decoration-none">pandas</a>
+                    </div>
+                    <div class="resource-media">
+                      <span class="resource-image-card logo-transparent logo-invert">
+                        <img src="../assets/img/machine-learning-supervised/pandasLogo.png" alt="pandas" />
+                      </span>
+                      <small class="resource-caption text-body-secondary">Library: April 24, 2026 | Used to load, explore, and encode the data.</small>
+                    </div>
+                  </div>
+                </li>
+                <li>
+                  <div class="resource-row border-top">
+                    <div class="resource-name">
+                      <a href="https://matplotlib.org" target="_blank" class="link-body-emphasis text-decoration-none">matplotlib</a>
+                    </div>
+                    <div class="resource-media">
+                      <span class="resource-image-card logo-transparent logo-invert">
+                        <img src="../assets/img/machine-learning-supervised/matplotlibLogo.png" alt="matplotlib" />
+                      </span>
+                      <small class="resource-caption text-body-secondary">Library: April 24, 2026 | Used by the provided chart code to draw the plots.</small>
+                    </div>
+                  </div>
+                </li>
+                <li>
+                  <div class="resource-row border-top">
+                    <div class="resource-name">
+                      <a href="https://scikit-learn.org" target="_blank" class="link-body-emphasis text-decoration-none">scikit-learn</a>
+                    </div>
+                    <div class="resource-media">
+                      <span class="resource-image-card logo-transparent">
+                        <img src="../assets/img/machine-learning-supervised/scikitLogo.png" alt="scikit-learn" />
+                      </span>
+                      <small class="resource-caption text-body-secondary">Library: April 24, 2026 | Used to scale the data and to train, tune, and score the models.</small>
+                    </div>
+                  </div>
+                </li>
+              </ul>
+            </div>
+            <div class="p-4">
+              <h4 class="fst-italic">Elsewhere</h4>
+              <ol class="list-unstyled">
+                <li><a href="https://www.linkedin.com/in/marcellalharris" style="color: var(--proj-small-color) !important;">LinkedIn</a></li>
+                <li><a href="https://github.com/MarcellaHarr" style="color: var(--proj-small-color) !important;">GitHub</a></li>
+                <li><a href="https://twitter.com/MarcellaDaANLST" style="color: var(--proj-small-color) !important;">Twitter</a></li>
+                <li><a href="mailto:marlorraineharr@gmail.com" style="color: var(--proj-small-color) !important;">Email</a></li>
+              </ol>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </main>
+
+    <footer class="py-5 text-center text-body-secondary bg-body-tertiary">
+      <p>Blog template forked from <a href="https://getbootstrap.com/">Bootstrap</a> by <a href="https://twitter.com/mdo">@mdo</a>.</p>
+      <p class="mb-0"><a href="#">Back to top</a></p>
+    </footer>
+
+    <script src="../assets/js/bootstrap.bundle.min.js"></script>
+  </body>
+</html>
