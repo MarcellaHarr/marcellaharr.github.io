@@ -86,6 +86,12 @@ uv run --active build.py <project-name>     # -> repos/<project-name>.html + lan
 - As of 2026-07-21 the project is being relocated to an APFS-formatted drive (`/Volumes/externalSamsung/externalHome/venvs/`) specifically to eliminate this class of issue at the source.
 
 
+## Local-Only Files: Backup, Publish, Restore
+- **When a project is finished**: remind the user to make a fresh zip named `portfolio-local-files-YYYY-MM-DD.zip`, because Git does not back up the local-only files (`_projects/`, `_templates/`, `build.py`, `extract.py`, `main.py`, `.vscode/`, `.claude/`).
+- **When a project is published**: only `git add` the generated files, which are the page in `repos/`, the landing page, and the images in `assets/img/`.
+- **On a new device**: clone the repo, unzip the latest backup inside it, then run `uv sync` and `npm install`.
+
+
 ## Code Standards
 - Follow ESLint rules (config in `package.json` / `.eslintrc` if added)
 - Use Bootstrap 5.3 utility classes and grid system — do not introduce a second CSS framework
@@ -109,7 +115,6 @@ uv run --active build.py <project-name>     # -> repos/<project-name>.html + lan
 - Renaming a file in `shared-logos/` (including its extension) means updating every page that links to it: `grep -rn "<old-name>" repos/`.
 - The authoring pipeline is local-only and gitignored: `_projects/` (including `meta.yml` and `content.md`), `_templates/`, `build.py`, `extract.py`, `main.py`, `.vscode/`, and `.claude/`. Never suggest `git add` for these. From the pipeline, only the generated output gets committed (`repos/*.html`, landing pages, `assets/img/`). `CLAUDE.md` itself is tracked and public, so keep private details out of it.
 - The setup files stay tracked so a fresh clone can rebuild its environments: `pyproject.toml`, `uv.lock`, `.python-version`, `package.json`, `package-lock.json`.
-- Git does not back up the local-only files, so remind the user to make a fresh zip after finishing a project. Backups are named `portfolio-local-files-YYYY-MM-DD.zip`. To restore, clone the repo, unzip the backup inside it, then run `uv sync` and `npm install`.
 - Project images go in a new `assets/img/<project-name>/` subfolder, not the root or `images/` (legacy, gitignored) — `build.py` copies them there automatically from `_projects/<project-name>/` when you run it. Exception: a brand/tool logo reused across more than one project's Resources sidebar (R-Studio, Excel, Tableau, etc.) goes in `assets/img/shared-logos/` instead of being duplicated per project
 - The `bootstrap/` folder is a gitignored submodule — do not edit files inside it
 - Nav links appear identically across every page — update all pages when a nav item changes
