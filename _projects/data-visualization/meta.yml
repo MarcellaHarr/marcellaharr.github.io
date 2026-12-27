@@ -1,0 +1,40 @@
+title: Data Visualization
+date: September 13, 2026
+category: Tableau · Data Visualization
+description: A Tableau project that explores 2015 U.S. flight delays and cancellations through a story about Southwest Airlines.
+github_url:
+
+repo_page: education.html
+
+thumbnail: data+visualization_projectLogo.jpg
+
+colors:
+  heading:  { light: "#8B4098", dark: "#B975C5" }
+  subtitle: { light: "#15494B", dark: "#2D9DA1" }
+  accent:   { light: "#A7588F", dark: "#C48FB4" }
+
+resources:
+  - title: Udacity
+    role: Course Platform
+    date: September 13, 2026
+    caption: Delivered the coursework and provided the flights data.
+    image: udacity.png
+    url: https://www.udacity.com
+  - title: Kaggle
+    role: Data Source
+    date: September 13, 2026
+    caption: Original source of the 2015 flight delays and cancellations dataset.
+    image: kaggleLogo.png
+    url: https://www.kaggle.com/usdot/flight-delays
+  - title: Tableau
+    role: Visualization Tool
+    date: September 13, 2026
+    caption: Used to build the charts, dashboard, and story.
+    image: tableauLogo.png
+    url: https://www.tableau.com
+  - title: Adobe Express
+    role: Accessibility Tool
+    date: September 13, 2026
+    caption: Used to test and build a colorblind-safe palette.
+    image: adobeexpressLogo.png
+    url: https://color.adobe.com/create/color-accessibility

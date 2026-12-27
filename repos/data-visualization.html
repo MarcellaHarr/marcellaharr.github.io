@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <script src="../assets/js/color-modes.js"></script>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="A Tableau project that explores 2015 U.S. flight delays and cancellations through a story about Southwest Airlines." />
+    <meta name="author" content="Marcella Harris" />
+    <title>Marcella Harris · DataPortfolio</title>
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@docsearch/css@3" />
+    <link href="../assets/css/bootstrap.min.css" rel="stylesheet" />
+
+    <!-- Favicons -->
+    <link rel="apple-touch-icon" href="../assets/img/favicons/apple-touch-icon.png" sizes="180x180" />
+    <link rel="icon" href="../assets/img/favicons/favicon-32x32.png" sizes="32x32" type="image/png" />
+    <link rel="icon" href="../assets/img/favicons/favicon-16x16.png" sizes="16x16" type="image/png" />
+    <link rel="manifest" href="../assets/img/favicons/android-chrome-192x192.png" />
+    <link rel="mask-icon" href="../assets/img/favicons/safari-pinned-tab.svg" color="#712cf9" />
+    <link rel="icon" href="../assets/img/favicons/favicon.ico" />
+    <meta name="theme-color" content="#712cf9" />
+
+    <style>
+      .bd-placeholder-img {
+        font-size: 1.125rem;
+        text-anchor: middle;
+        -webkit-user-select: none;
+        -moz-user-select: none;
+        user-select: none;
+      }
+      @media (min-width: 768px) {
+        .bd-placeholder-img-lg { font-size: 3.5rem; }
+      }
+      .bi { vertical-align: -0.125em; fill: currentColor; }
+      .nav-scroller {
+        position: relative;
+        z-index: 2;
+        height: 2.75rem;
+        overflow-y: hidden;
+      }
+      .nav-scroller .nav {
+        display: flex;
+        flex-wrap: nowrap;
+        padding-bottom: 1rem;
+        margin-top: -1px;
+        overflow-x: auto;
+        text-align: center;
+        white-space: nowrap;
+        -webkit-overflow-scrolling: touch;
+      }
+      .btn-bd-primary {
+        --bd-violet-bg: #712cf9;
+        --bd-violet-rgb: 112.520718, 44.062154, 249.437846;
+        --bs-btn-font-weight: 600;
+        --bs-btn-color: var(--bs-white);
+        --bs-btn-bg: var(--bd-violet-bg);
+        --bs-btn-border-color: var(--bd-violet-bg);
+        --bs-btn-hover-color: var(--bs-white);
+        --bs-btn-hover-bg: #6528e0;
+        --bs-btn-hover-border-color: #6528e0;
+        --bs-btn-focus-shadow-rgb: var(--bd-violet-rgb);
+        --bs-btn-active-color: var(--bs-btn-hover-color);
+        --bs-btn-active-bg: #5a23c8;
+        --bs-btn-active-border-color: #5a23c8;
+      }
+      .bd-mode-toggle { z-index: 1500; }
+      .bd-mode-toggle .dropdown-menu .active .bi { display: block !important; }
+
+      /* Per-project heading/subtitle/accent colors, picked from this project's
+         images and contrast-checked per theme (see meta.yml's colors: block). */
+      [data-bs-theme="light"] {
+        --proj-heading-color: #8B4098;
+        --proj-subtitle-color: #15494B;
+        --proj-accent-color: #A7588F;
+        --proj-small-color: #6E6E6E;
+      }
+      [data-bs-theme="dark"] {
+        --proj-heading-color: #B975C5;
+        --proj-subtitle-color: #2D9DA1;
+        --proj-accent-color: #C48FB4;
+        --proj-small-color: #E0E0E0;
+      }
+    </style>
+
+    <link href="https://fonts.googleapis.com/css?family=Playfair+Display:700,900&amp;display=swap" rel="stylesheet" />
+    <link href="../assets/css/blog.css" rel="stylesheet" />
+  </head>
+  <body>
+    <!--Bootstrap colormode and interactive settings begin-->
+    <svg xmlns="http://www.w3.org/2000/svg" class="d-none">
+      <symbol id="check2" viewBox="0 0 16 16">
+        <path d="M13.854 3.646a.5.5 0 0 1 0 .708l-7 7a.5.5 0 0 1-.708 0l-3.5-3.5a.5.5 0 1 1 .708-.708L6.5 10.293l6.646-6.647a.5.5 0 0 1 .708 0z"></path>
+      </symbol>
+      <symbol id="circle-half" viewBox="0 0 16 16">
+        <path d="M8 15A7 7 0 1 0 8 1v14zm0 1A8 8 0 1 1 8 0a8 8 0 0 1 0 16z"></path>
+      </symbol>
+      <symbol id="moon-stars-fill" viewBox="0 0 16 16">
+        <path d="M6 .278a.768.768 0 0 1 .08.858 7.208 7.208 0 0 0-.878 3.46c0 4.021 3.278 7.277 7.318 7.277.527 0 1.04-.055 1.533-.16a.787.787 0 0 1 .81.316.733.733 0 0 1-.031.893A8.349 8.349 0 0 1 8.344 16C3.734 16 0 12.286 0 7.71 0 4.266 2.114 1.312 5.124.06A.752.752 0 0 1 6 .278z"></path>
+        <path d="M10.794 3.148a.217.217 0 0 1 .412 0l.387 1.162c.173.518.579.924 1.097 1.097l1.162.387a.217.217 0 0 1 0 .412l-1.162.387a1.734 1.734 0 0 0-1.097 1.097l-.387 1.162a.217.217 0 0 1-.412 0l-.387-1.162A1.734 1.734 0 0 0 9.31 6.593l-1.162-.387a.217.217 0 0 1 0-.412l1.162-.387a1.734 1.734 0 0 0 1.097-1.097l.387-1.162zM13.863.099a.145.145 0 0 1 .274 0l.258.774c.115.346.386.617.732.732l.774.258a.145.145 0 0 1 0 .274l-.774.258a1.156 1.156 0 0 0-.732.732l-.258.774a.145.145 0 0 1-.274 0l-.258-.774a1.156 1.156 0 0 0-.732-.732l-.774-.258a.145.145 0 0 1 0-.274l.774-.258c.346-.115.617-.386.732-.732L13.863.1z"></path>
+      </symbol>
+      <symbol id="sun-fill" viewBox="0 0 16 16">
+        <path d="M8 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM8 0a.5.5 0 0 1 .5.5v2a.5.5 0 0 1-1 0v-2A.5.5 0 0 1 8 0zm0 13a.5.5 0 0 1 .5.5v2a.5.5 0 0 1-1 0v-2A.5.5 0 0 1 8 13zm8-5a.5.5 0 0 1-.5.5h-2a.5.5 0 0 1 0-1h2a.5.5 0 0 1 .5.5zM3 8a.5.5 0 0 1-.5.5h-2a.5.5 0 0 1 0-1h2A.5.5 0 0 1 3 8zm10.657-5.657a.5.5 0 0 1 0 .707l-1.414 1.415a.5.5 0 1 1-.707-.708l1.414-1.414a.5.5 0 0 1 .707 0zm-9.193 9.193a.5.5 0 0 1 0 .707L3.05 13.657a.5.5 0 0 1-.707-.707l1.414-1.414a.5.5 0 0 1 .707 0zm9.193 2.121a.5.5 0 0 1-.707 0l-1.414-1.414a.5.5 0 0 1 .707-.707l1.414 1.414a.5.5 0 0 1 0 .707zM4.464 4.465a.5.5 0 0 1-.707 0L2.343 3.05a.5.5 0 1 1 .707-.707l1.414 1.414a.5.5 0 0 1 0 .708z"></path>
+      </symbol>
+    </svg>
+    <div class="dropdown position-fixed bottom-0 end-0 mb-3 me-3 bd-mode-toggle">
+      <button class="btn btn-bd-primary py-2 dropdown-toggle d-flex align-items-center"
+        id="bd-theme" type="button" aria-expanded="false"
+        data-bs-toggle="dropdown" aria-label="Toggle theme (dark)">
+        <svg class="bi my-1 theme-icon-active" width="1em" height="1em">
+          <use href="#moon-stars-fill"></use>
+        </svg>
+        <span class="visually-hidden" id="bd-theme-text">Toggle theme</span>
+      </button>
+      <ul class="dropdown-menu dropdown-menu-end shadow" aria-labelledby="bd-theme-text">
+        <li>
+          <button type="button" class="dropdown-item d-flex align-items-center" data-bs-theme-value="light" aria-pressed="false">
+            <svg class="bi me-2 opacity-50 theme-icon" width="1em" height="1em"><use href="#sun-fill"></use></svg>
+            Light
+            <svg class="bi ms-auto d-none" width="1em" height="1em"><use href="#check2"></use></svg>
+          </button>
+        </li>
+        <li>
+          <button type="button" class="dropdown-item d-flex align-items-center active" data-bs-theme-value="dark" aria-pressed="true">
+            <svg class="bi me-2 opacity-50 theme-icon" width="1em" height="1em"><use href="#moon-stars-fill"></use></svg>
+            Dark
+            <svg class="bi ms-auto d-none" width="1em" height="1em"><use href="#check2"></use></svg>
+          </button>
+        </li>
+        <li>
+          <button type="button" class="dropdown-item d-flex align-items-center" data-bs-theme-value="auto" aria-pressed="false">
+            <svg class="bi me-2 opacity-50 theme-icon" width="1em" height="1em"><use href="#circle-half"></use></svg>
+            Auto
+            <svg class="bi ms-auto d-none" width="1em" height="1em"><use href="#check2"></use></svg>
+          </button>
+        </li>
+      </ul>
+    </div>
+    <!--Bootstrap colormode and interactive settings end-->
+
+    <div class="container">
+      <!--Header-->
+      <header class="border-bottom lh-1 py-3">
+        <div class="row flex-nowrap justify-content-center align-items-center">
+          <div class="col-4 text-center">
+            <a class="blog-header-logo text-body-emphasis text-decoration-none" href="https://marcellaharr.github.io">Marcella Harris</a>
+          </div>
+        </div>
+      </header>
+      <!--Nav-->
+      <div class="nav-scroller py-1 mb-3 border-bottom">
+        <nav class="nav nav-underline justify-content-between">
+          <a class="nav-item nav-link link-body-emphasis" href="https://marcellaharr.github.io">Home</a>
+          <a class="nav-item nav-link link-body-emphasis" href="https://github.com/MarcellaHarr" target="_blank">GitHub Profile</a>
+          <a class="nav-item nav-link link-body-emphasis" href="../r-studio.html">R-Studio repo</a>
+          <a class="nav-item nav-link link-body-emphasis" href="../excel.html">Excel repo</a>
+          <a class="nav-item nav-link link-body-emphasis" href="../web-dev.html">Web Dev repo</a>
+          <a class="nav-item nav-link link-body-emphasis" href="../sql-repo.html">SQL repo</a>
+          <a class="nav-item nav-link link-body-emphasis" href="../jupyter.html">Jupyter repo</a>
+          <a class="nav-item nav-link link-body-emphasis" href="../education.html">Education repo</a>
+          <a class="nav-item nav-link link-body-emphasis" href="../follow-along.html">Follow-Along repo</a>
+        </nav>
+      </div>
+    </div>
+
+    <main class="container">
+      <div class="row g-5">
+
+        <!--Left panel — article content-->
+        <div class="col-md-8">
+          <article class="blog-post">
+            <h2 class="display-5 link-body-emphasis mb-1">Data Visualization</h2>
+            <p class="blog-post-meta">
+              September 13, 2026 &nbsp;&middot;&nbsp; Tableau · Data Visualization by <a href="#" style="color: var(--proj-small-color) !important;">Marcella</a>
+            </p>
+            
+            <h2>Overview</h2>
+<p>"Data Visualization" is the fifth course in my Udacity Nanodegree Program. I had used Tableau before, so I started the course with confidence.</p>
+<p>For the project, I could choose from three datasets: flight delays, U.S. census demographics, or trending YouTube videos. I chose flight delays because I expected that dataset to be the easiest to work with. Udacity provided the data, sourced from Kaggle, which tracks the on-time performance of U.S. domestic flights in 2015.</p>
+<p>My task was to build visualizations that tell a story. To get started, I asked three questions about the 14 airlines in the dataset:</p>
+<ol>
+<li>What causes flight delays, and which cause has the biggest impact?</li>
+<li>Do longer flights have longer delays?</li>
+<li>Why do airlines cancel flights?</li>
+</ol>
+<p>As I built the charts, Southwest Airlines stood out. Its late aircraft delays rose further above its own average than those of any other airline. It also accounted for the largest share of cancellations, at 18.45%. These findings prompted me to take a closer look. I built a dashboard comparing all 14 airlines, followed by a story tracing Southwest from beginning to end.</p>
+<p>You can explore the interactive version on <a href="https://public.tableau.com/app/profile/marcella.harris2750/viz/DataVisualizationD500byMarcellaHarris/Cover">Tableau Public</a>.</p>
+<h2>Analysis</h2>
+<p>The flights data was as manageable as I expected, and it contained everything I needed to answer my questions. That meant I could focus on choosing the right chart for each one.</p>
+<p>For the first question, I compared five causes of delay across all 14 airlines. I chose a diverging bar chart, where bars extend above or below zero. In this chart, zero represents each airline's average delay, making it easy to see which causes are worse than usual and by how much.</p>
+<p><img alt="Diverging bar chart comparing five causes of delay across 14 airlines" src="../assets/img/data-visualization/delay_cause_impact_by_airlines.png" /></p>
+<p>The second question brought together three measures: distance, delay, and flight volume. A bubble chart let me show them all at once. Each bubble represents a route. Its position shows the distance and average delay, while its size represents the number of flights. I also outlined the bubbles in cream to make them easier to distinguish where they overlap.</p>
+<p><img alt="Bubble chart comparing flight distance with average arrival delay for each route" src="../assets/img/data-visualization/bubble_delay_by_dist_flight_volume.png" /></p>
+<p>The third question led to the project's most challenging chart. I chose a Sankey chart because its ribbons show how each airline's cancellations flow to a reason. Initially, I included the route for each flight, but that broke the ribbons into pieces that no longer lined up. When I hovered over one airline, ribbons belonging to another lit up as well. After some experimenting, I removed the route, and the ribbons finally matched their airlines.</p>
+<p><img alt="Sankey chart showing how each airline's cancellations flow to a reason" src="../assets/img/data-visualization/sankey_airline_cancellation.png" /></p>
+<p>Across all three charts, I also had to think about color in a new way. I had never considered colorblindness in my projects before. My first palette used gold and purple, but it did not pass the colorblindness test. Adobe's color accessibility tool made it easy to find colors that work for the most common types of colorblindness, so I used it to build a new palette.</p>
+<h2>Results</h2>
+<p>With the three charts complete, I turned them into a Tableau story about Southwest Airlines. Each section answers one of my questions by comparing Southwest with its own average or with the industry.</p>
+<h3>Late Aircraft Cause the Longest Delays</h3>
+<p>The story begins with the main cause of Southwest's delays. Averaged across its five delay causes, the result was 10.43 minutes. Late aircraft delays, which occur when a plane arrives late from its previous flight, averaged 27.13 minutes. That's about <strong>16.7 minutes above Southwest's average</strong>. No other cause came close.</p>
+<p><img alt="Southwest's five causes of delay compared with its own average" src="../assets/img/data-visualization/southwest_airlines'_delay_breakdown_story.png" /></p>
+<h3>Longer Routes Stay Closer to Zero</h3>
+<p>After looking at the causes, I wondered whether distance played a role. This led to my most surprising finding. I expected shorter routes to have smaller delays. Instead, Southwest's longest routes stayed fairly close to zero, while its most extreme delays occurred on routes of about 1,000 to 1,300 miles.</p>
+<p>Distance didn't set Southwest apart from the industry, either. Its routes averaged 738 miles, compared with 844 miles for all airlines. Even so, its average arrival delay was 4.96 minutes, nearly the same as the overall average of 4.89 minutes.</p>
+<p><img alt="Southwest's routes compared by flight distance and average arrival delay" src="../assets/img/data-visualization/southwest_airlines'_routes_and_delays_story.png" /></p>
+<h3>More Cancellations Come From the Airline Itself</h3>
+<p>Cancellations were where Southwest differed. Weather caused 54.52% of its cancellations, close to the 54.07% industry-wide figure. So bad weather doesn't explain the difference. Problems within the airline's control caused <strong>37.78% of Southwest's cancellations</strong>, compared with 28.42% for all airlines. Meanwhile, National Air System issues caused only 7.70%, compared with 17.51% overall.</p>
+<p><img alt="Southwest's cancellations divided by reason" src="../assets/img/data-visualization/southwest_airlines'_cancellation_reasons_story.png" /></p>
+<h3>The Full Southwest Picture</h3>
+<p>Taken together, these findings suggest that some of Southwest's biggest challenges are closer to home than the weather. Preparing planes for their next flight more quickly could help reduce late aircraft delays. Southwest would also need to investigate the cancellations it causes itself, since the data doesn't explain what's behind them.</p>
+<p><img alt="Southwest's delay causes, cancellation reasons, and routes in one view" src="../assets/img/data-visualization/full_overview_southwest_story.png" /></p>
+<h2>Conclusion</h2>
+<p>My biggest takeaway from this project is learning how to build a story, which I had never done before. I was used to letting each chart speak for itself. Here, I had to decide what readers should see first, what should come next, and how each chart would lead to the one after it. Following one airline from beginning to end gave the charts a purpose they wouldn't have had on their own.</p>
+<p>The confidence I had going into the course held up. Knowing Tableau already gave me a comfortable place to start, and I still came away with techniques and features that were new to me, including the story itself and the Sankey chart.</p>
+<p>I appreciated everything I learned, but I don't feel the need to take this project any further. I set out to answer three questions about flight delays and cancellations, and the finished story answers them.</p>
+          </article>
+        </div>
+
+        <!--Right panel — resources + elsewhere-->
+        <div class="col-md-4">
+          <div class="position-sticky" style="top: 2rem">
+            <div>
+              <h4 class="fst-italic">Resources used</h4>
+              <ul class="list-unstyled">
+                                <li>
+                  <div class="resource-row border-top">
+                    <div class="resource-name">
+                      <a href="https://www.udacity.com" target="_blank" class="link-body-emphasis text-decoration-none">Udacity</a>
+                    </div>
+                    <div class="resource-media">
+                      <span class="resource-image-card logo-transparent">
+                        <img src="../assets/img/data-visualization/udacity.png" alt="Udacity" />
+                      </span>
+                      <small class="resource-caption text-body-secondary">Course Platform: September 13, 2026 | Delivered the coursework and provided the flights data.</small>
+                    </div>
+                  </div>
+                </li>
+                <li>
+                  <div class="resource-row border-top">
+                    <div class="resource-name">
+                      <a href="https://www.kaggle.com/usdot/flight-delays" target="_blank" class="link-body-emphasis text-decoration-none">Kaggle</a>
+                    </div>
+                    <div class="resource-media">
+                      <span class="resource-image-card logo-transparent">
+                        <img src="../assets/img/data-visualization/kaggleLogo.png" alt="Kaggle" />
+                      </span>
+                      <small class="resource-caption text-body-secondary">Data Source: September 13, 2026 | Original source of the 2015 flight delays and cancellations dataset.</small>
+                    </div>
+                  </div>
+                </li>
+                <li>
+                  <div class="resource-row border-top">
+                    <div class="resource-name">
+                      <a href="https://www.tableau.com" target="_blank" class="link-body-emphasis text-decoration-none">Tableau</a>
+                    </div>
+                    <div class="resource-media">
+                      <span class="resource-image-card logo-transparent">
+                        <img src="../assets/img/data-visualization/tableauLogo.png" alt="Tableau" />
+                      </span>
+                      <small class="resource-caption text-body-secondary">Visualization Tool: September 13, 2026 | Used to build the charts, dashboard, and story.</small>
+                    </div>
+                  </div>
+                </li>
+                <li>
+                  <div class="resource-row border-top">
+                    <div class="resource-name">
+                      <a href="https://color.adobe.com/create/color-accessibility" target="_blank" class="link-body-emphasis text-decoration-none">Adobe Express</a>
+                    </div>
+                    <div class="resource-media">
+                      <span class="resource-image-card logo-transparent">
+                        <img src="../assets/img/data-visualization/adobeexpressLogo.png" alt="Adobe Express" />
+                      </span>
+                      <small class="resource-caption text-body-secondary">Accessibility Tool: September 13, 2026 | Used to test and build a colorblind-safe palette.</small>
+                    </div>
+                  </div>
+                </li>
+              </ul>
+            </div>
+            <div class="p-4">
+              <h4 class="fst-italic">Elsewhere</h4>
+              <ol class="list-unstyled">
+                <li><a href="https://www.linkedin.com/in/marcellalharris" style="color: var(--proj-small-color) !important;">LinkedIn</a></li>
+                <li><a href="https://github.com/MarcellaHarr" style="color: var(--proj-small-color) !important;">GitHub</a></li>
+                <li><a href="https://twitter.com/MarcellaDaANLST" style="color: var(--proj-small-color) !important;">Twitter</a></li>
+                <li><a href="mailto:marlorraineharr@gmail.com" style="color: var(--proj-small-color) !important;">Email</a></li>
+              </ol>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </main>
+
+    <footer class="py-5 text-center text-body-secondary bg-body-tertiary">
+      <p>Blog template forked from <a href="https://getbootstrap.com/">Bootstrap</a> by <a href="https://twitter.com/mdo">@mdo</a>.</p>
+      <p class="mb-0"><a href="#">Back to top</a></p>
+    </footer>
+
+    <script src="../assets/js/bootstrap.bundle.min.js"></script>
+  </body>
+</html>
