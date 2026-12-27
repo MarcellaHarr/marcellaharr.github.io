@@ -147,6 +147,5 @@ dist
 /build.py
 /extract.py
 /main.py
-/CLAUDE.md
 /.vscode/
 /.claude/
