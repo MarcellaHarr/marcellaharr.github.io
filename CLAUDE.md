@@ -170,7 +170,7 @@ When helping write `content.md` for a project (after `extract.py` has generated 
 - Draft the section from those answers, in first person, then show it for confirmation or edits before moving to the next section.
 - Flag any numbers or specifics pulled from `reference.md` that look uncertain (e.g. garbled PDF table extraction) and ask for verification before they go in the final draft.
 - If a chart/image is referenced for supporting data (e.g. a dashboard screenshot), verify the actual filename exists in the project folder, and embed it with standard markdown image syntax pointing to `../assets/img/<project-name>/<filename>` — `build.py` copies images there automatically.
-- Once all sections are confirmed, write the finalized content directly into `content.md` (replacing `[DRAFT]` placeholders), and note that running `python build.py <project-name>` is still a manual step to take.
+- Once all sections are confirmed, write the finalized content directly into `content.md` (replacing `[DRAFT]` placeholders). Claude runs `build.py` and makes all edits to `content.md` and `meta.yml`, and the user reviews the page in Live Preview.
 
 ### Picking the project's colors block (meta.yml)
 `meta.yml`'s `colors:` block (heading/subtitle/accent, each with a `light` and `dark` hex) drives the color of the article title, body headings, and bold text on the generated page — see Project-Specific Rules below for what each role controls. Never hand-guess these values. Instead:
