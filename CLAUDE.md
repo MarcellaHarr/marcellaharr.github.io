@@ -125,7 +125,7 @@ uv run --active build.py <project-name>     # -> repos/<project-name>.html + lan
 - The `images/` folder is gitignored (legacy path) — use `assets/img/` for all new images
 - Python environment: UV venv at `.gitportfolio-venv/`, Python 3.14.3, with `markdown`/`pyyaml`/`pypdf`/`python-docx`/`nbformat` installed for the `extract.py`/`build.py` pipeline
 - `_config.yml` sets `jekyll-theme-cayman` as fallback theme — GitHub Pages may apply it if `index.html` is absent
-- Accent color is `#712cf9` (violet); light yellow `#FFFFC0` is used on active nav links
+- Site colors are CSS variables at the top of `assets/css/blog.css`, one value per theme: `--site-link` (links, active nav link, buttons) is rust `#924329` in light and peach `#dfac88` in dark, `--site-link-hover` is forest `#3d5341` in light and ochre `#cc8f4d` in dark, and `--site-on-accent` is the text color on a filled button. Never hardcode a link color inline, because it can't follow the theme
 
 
 ## Common Mistakes to Avoid
