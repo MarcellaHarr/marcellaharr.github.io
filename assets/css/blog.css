@@ -5,11 +5,15 @@
   --site-link: #924329;        /* rust */
   --site-link-hover: #3d5341;  /* forest */
   --site-on-accent: #ffffff;   /* text on a filled button */
+  --site-line: #c2a180;        /* beige: hr lines and borders */
+  --site-small: #6b634e;       /* olive: dates, captions, labels */
 }
 [data-bs-theme="dark"] {
   --site-link: #dfac88;        /* peach */
   --site-link-hover: #cc8f4d;  /* ochre */
   --site-on-accent: #212529;
+  --site-line: #6b634e;        /* olive */
+  --site-small: #c2a180;       /* beige */
 }
 
 /* Links. !important is needed because Bootstrap's link-body-emphasis uses it too.
@@ -52,6 +56,33 @@ footer a:hover,
 .bd-mode-toggle .dropdown-menu {
   --bs-dropdown-link-active-bg: var(--site-link);
   --bs-dropdown-link-active-color: var(--site-on-accent);
+}
+
+/* Lines. Bootstrap fades hr to 25%, so opacity is reset to show the real color. */
+hr {
+  border-color: var(--site-line);
+  opacity: 1;
+}
+.border-top,
+.border-bottom {
+  border-color: var(--site-line) !important;
+}
+
+/* Project cards: the border takes the link color on hover or keyboard focus,
+   because the whole card is a link */
+main .row.g-0.position-relative {
+  border: 1px solid var(--site-line) !important;
+  transition: border-color 0.15s ease-in-out;
+}
+main .row.g-0.position-relative:hover,
+main .row.g-0.position-relative:focus-within {
+  border-color: var(--site-link) !important;
+}
+
+/* Small text: dates, captions, and the card label (a label, not a link) */
+main .text-body-secondary,
+main .text-primary-emphasis {
+  color: var(--site-small) !important;
 }
 
 .blog-header-logo {
@@ -184,5 +215,5 @@ footer a:hover,
   }
   .blog-post-meta {
     margin-bottom: 1.25rem;
-    color: #727272;
+    color: var(--site-small);
   }
