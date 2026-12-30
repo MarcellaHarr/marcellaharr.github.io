@@ -1,5 +1,59 @@
 /* stylelint-disable stylistic/selector-list-comma-newline-after */
 
+/* Site color roles: one value per theme. Use the variables below, never the hex values. */
+:root {
+  --site-link: #924329;        /* rust */
+  --site-link-hover: #3d5341;  /* forest */
+  --site-on-accent: #ffffff;   /* text on a filled button */
+}
+[data-bs-theme="dark"] {
+  --site-link: #dfac88;        /* peach */
+  --site-link-hover: #cc8f4d;  /* ochre */
+  --site-on-accent: #212529;
+}
+
+/* Links. !important is needed because Bootstrap's link-body-emphasis uses it too.
+   Card titles (stretched-link) and buttons keep their own colors. */
+main a:not(.btn, .stretched-link, .link-body-emphasis),
+footer a,
+.nav-link.link-body-emphasis.active {
+  color: var(--site-link) !important;
+}
+main a:not(.btn, .stretched-link):hover,
+footer a:hover,
+.nav-link.link-body-emphasis:hover {
+  color: var(--site-link-hover) !important;
+}
+
+/* Buttons: theme toggle (filled) and "Older" (outline, fills on hover) */
+.btn-bd-primary,
+.btn-outline-primary {
+  --bs-btn-border-color: var(--site-link);
+  --bs-btn-hover-color: var(--site-on-accent);
+  --bs-btn-hover-bg: var(--site-link-hover);
+  --bs-btn-hover-border-color: var(--site-link-hover);
+  --bs-btn-active-color: var(--site-on-accent);
+  --bs-btn-active-bg: var(--site-link-hover);
+  --bs-btn-active-border-color: var(--site-link-hover);
+}
+.btn-bd-primary {
+  --bs-btn-color: var(--site-on-accent);
+  --bs-btn-bg: var(--site-link);
+}
+.btn-outline-primary {
+  --bs-btn-color: var(--site-link);
+}
+.btn-bd-primary:focus-visible,
+.btn-outline-primary:focus-visible {
+  box-shadow: 0 0 0 0.25rem var(--site-link-hover);
+}
+
+/* Selected option in the theme menu */
+.bd-mode-toggle .dropdown-menu {
+  --bs-dropdown-link-active-bg: var(--site-link);
+  --bs-dropdown-link-active-color: var(--site-on-accent);
+}
+
 .blog-header-logo {
     font-family: "Playfair Display", Georgia, "Times New Roman", serif/*rtl:Amiri, Georgia, "Times New Roman", serif*/;
     font-size: 2.25rem;
