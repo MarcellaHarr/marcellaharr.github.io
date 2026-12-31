@@ -146,6 +146,15 @@ main .text-primary-emphasis {
     filter: invert(0.88) hue-rotate(180deg);
   }
 
+  /* Homepage highlighted projects: charts always sit on white in both themes, so a
+     transparent chart gets a white background and isn't flipped in dark theme. */
+  .hub-page .blog-post img {
+    background-color: #fff;
+  }
+  .hub-page .blog-post img.chart-transparent {
+    filter: none;
+  }
+
   /* Per-project heading/subtitle/accent colors — set as CSS vars per theme in page.html.
      The article title (h2.display-5) is the "heading" role; every other heading in the
      body, regardless of level, is the "subtitle" role; bold text is the "accent" role. */
