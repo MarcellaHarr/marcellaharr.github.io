@@ -7,6 +7,10 @@
   --site-on-accent: #ffffff;   /* text on a filled button */
   --site-line: #c2a180;        /* beige: hr lines and borders */
   --site-small: #6b634e;       /* olive: dates, captions, labels */
+  --site-bg: #faf6f0;          /* soft cream: homepage and repo pages */
+  --site-surface: #ffffff;     /* project cards */
+  --site-banner: #f3eadf;      /* deeper cream: homepage banner */
+  --site-panel: #f3eadf;       /* About box and footer */
 }
 [data-bs-theme="dark"] {
   --site-link: #dfac88;        /* peach */
@@ -14,6 +18,10 @@
   --site-on-accent: #212529;
   --site-line: #6b634e;        /* olive */
   --site-small: #c2a180;       /* beige */
+  --site-bg: #212529;
+  --site-surface: #2b3035;
+  --site-banner: #343a40;
+  --site-panel: #2b3035;
 }
 
 /* Links. !important is needed because Bootstrap's link-body-emphasis uses it too.
@@ -58,6 +66,20 @@ footer a:hover,
   --bs-dropdown-link-active-color: var(--site-on-accent);
 }
 
+/* Backgrounds. Only pages with <body class="hub-page"> (homepage and repo landing pages)
+   get the cream. Project pages stay white because their heading colors were
+   contrast-checked against white. */
+.hub-page {
+  background-color: var(--site-bg);
+}
+.hub-page .bg-body-secondary {
+  background-color: var(--site-banner) !important;
+}
+.hub-page .bg-body-tertiary,
+footer.bg-body-tertiary {
+  background-color: var(--site-panel) !important;
+}
+
 /* Lines. Bootstrap fades hr to 25%, so opacity is reset to show the real color. */
 hr {
   border-color: var(--site-line);
@@ -71,6 +93,7 @@ hr {
 /* Project cards: the border takes the link color on hover or keyboard focus,
    because the whole card is a link */
 main .row.g-0.position-relative {
+  background-color: var(--site-surface);
   border: 1px solid var(--site-line) !important;
   transition: border-color 0.15s ease-in-out;
 }
