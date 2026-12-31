@@ -1,5 +1,8 @@
 /* stylelint-disable stylistic/selector-list-comma-newline-after */
 
+/* Trirong semi-bold. An @import only works above every other rule, so keep it here. */
+@import url("https://fonts.googleapis.com/css2?family=Trirong:ital,wght@0,600;1,600&display=swap");
+
 /* Site color roles: one value per theme. Use the variables below, never the hex values. */
 :root {
   --site-link: #924329;        /* rust */
@@ -11,6 +14,7 @@
   --site-surface: #ffffff;     /* project cards */
   --site-banner: #f3eadf;      /* deeper cream: homepage banner */
   --site-panel: #f3eadf;       /* About box and footer */
+  --site-font-heading: "Trirong", Georgia, "Times New Roman", serif;
 }
 [data-bs-theme="dark"] {
   --site-link: #dfac88;        /* peach */
@@ -120,6 +124,13 @@ main .text-primary-emphasis {
   h1, h2, h3, h4, h5, h6 {
     font-family: "Playfair Display", Georgia, "Times New Roman", serif/*rtl:Amiri, Georgia, "Times New Roman", serif*/;
   }
+
+/* Section headings, card titles, and sidebar headings. Page titles (h1 and
+   h2.display-5) and the site name keep Playfair Display from the rule above. */
+h2:not(.display-5), h3, h4, h5, h6 {
+  font-family: var(--site-font-heading);
+  font-weight: 600;
+}
   
   .flex-auto {
     flex: 0 0 auto;
