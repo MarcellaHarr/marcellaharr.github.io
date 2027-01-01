@@ -41,6 +41,19 @@ footer a:hover,
   color: var(--site-link-hover) !important;
 }
 
+/* "Email" in the Elsewhere list: a button that looks like a link, so hovering
+   doesn't reveal the address. email-link.js opens the email app on click. */
+.email-link {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--site-link);
+  text-decoration: underline;
+}
+.email-link:hover {
+  color: var(--site-link-hover);
+}
+
 /* Buttons: theme toggle (filled) and "Older" (outline, fills on hover) */
 .btn-bd-primary,
 .btn-outline-primary {
