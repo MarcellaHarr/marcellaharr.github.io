@@ -260,3 +260,23 @@ h2:not(.display-5), h3, h4, h5, h6 {
     margin-bottom: 1.25rem;
     color: var(--site-small);
   }
+
+/* Homepage "Recent posts": every thumbnail gets the same size box, so the
+   titles and dates line up. build.py adds these classes. */
+.recent-thumb {
+  flex: 0 0 auto;
+  width: 140px;
+  height: 76px;
+  object-fit: cover;
+}
+
+.recent-text {
+  min-width: 0;
+}
+
+/* Side by side on large screens: the text takes the space left over */
+@media (min-width: 992px) {
+  .recent-text {
+    flex: 1;
+  }
+}
