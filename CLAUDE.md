@@ -120,6 +120,7 @@ uv run --active build.py <project-name>     # -> repos/<project-name>.html + lan
 - Project images go in a new `assets/img/<project-name>/` subfolder, not the root or `images/` (legacy, gitignored) — `build.py` copies them there automatically from `_projects/<project-name>/` when you run it. Exception: a brand/tool logo reused across more than one project's Resources sidebar (R-Studio, Excel, Tableau, etc.) goes in `assets/img/shared-logos/` instead of being duplicated per project
 - The `bootstrap/` folder is a gitignored submodule — do not edit files inside it
 - Nav links appear identically across every page — update all pages when a nav item changes
+- "Email" in the "Elsewhere" section is a `<button class="email-link">`, not a link, so hovering doesn't reveal the address. `assets/js/email-link.js` joins its `data-user` and `data-domain` halves and opens the visitor's email app on click. Never use a `mailto:` link or write the full address in a page, and load the script on any page that has the button. "Elsewhere" appears on the homepage, every page in `repos/`, and `_templates/page.html`, so change all of them together.
 
 
 ## Important Notes
